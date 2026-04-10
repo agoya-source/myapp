@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +43,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.nabila.sokohub.R
+import com.nabila.sokohub.navigation.ROUT_HOME
+import com.nabila.sokohub.navigation.ROUT_REGISTER
 import com.nabila.sokohub.ui.theme.newpurple
 
 @Composable
@@ -124,10 +127,20 @@ fun LoginScreen(navController: NavController){
         }
 
         Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = "Don't have an Account? Register",
-            fontWeight = FontWeight.Medium,
-        )
+        TextButton(onClick = {navController.navigate(ROUT_REGISTER)}) {
+            Text(
+                text = "Already have an Account? Login",
+                fontWeight = FontWeight.Medium,
+            )
+
+        }
+
+        TextButton(onClick = {navController.navigate(ROUT_HOME                                                 )}) {
+            Text(
+                text = "Go to Home",
+                fontWeight = FontWeight.Medium,
+            )
+        }
 
 
 
