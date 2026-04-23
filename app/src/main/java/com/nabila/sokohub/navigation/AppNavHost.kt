@@ -3,22 +3,29 @@ package com.nabila.sokohub.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.nabila.sokohub.ui.screens.about.AboutScreen
 import com.nabila.sokohub.ui.screens.auth.LoginScreen
 import com.nabila.sokohub.ui.screens.auth.RegisterScreen
 import com.nabila.sokohub.ui.screens.home.HomeScreen
 import com.nabila.sokohub.ui.screens.intent.IntentScreen
 import com.nabila.sokohub.ui.screens.onboarding.OnBoardingScreen
+import com.nabila.sokohub.ui.screens.products.AddProductScreen
+import com.nabila.sokohub.ui.screens.products.UpdateProductScreen
+import com.nabila.sokohub.ui.screens.products.ViewProductScreen
+import com.nabila.sokohub.ui.screens.scaffold.ScaffoldScreen
 import com.nabila.sokohub.ui.screens.service.ServiceScreen
+import com.nabila.sokohub.ui.screens.splash.SplashScreen
 
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = ROUT_HOME
+    startDestination: String = ROUT_SPLASH
 ) {
 
     NavHost(
@@ -51,6 +58,24 @@ fun AppNavHost(
 
         composable(ROUT_INTENT) {
             IntentScreen(navController)
+        }
+        composable(ROUT_SPLASH) {
+            SplashScreen(navController)
+        }
+        composable(ROUT_SCAFFOLD) {
+            ScaffoldScreen(navController)
+        }
+
+        composable(ROUTE_ADD_PRODUCT) { AddProductScreen(navController) }
+
+        composable(ROUTE_VIEW_PRODUCTS) { ViewProductScreen(navController) }
+
+        composable(
+            ROUTE_UPDATE_PRODUCT,
+            arguments = listOf(navArgument("productId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId")!!
+            UpdateProductScreen(navController, productId)
         }
 
     }

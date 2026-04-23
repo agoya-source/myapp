@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.nabila.sokohub.R
+import com.nabila.sokohub.navigation.ROUTE_VIEW_PRODUCTS
 import com.nabila.sokohub.navigation.ROUT_INTENT
 import com.nabila.sokohub.ui.theme.newpurple
 
@@ -145,7 +146,7 @@ fun HomeScreen(navController: NavController){
                 )
 
                 Button(
-                    onClick = { navController.navigate(ROUT_INTENT)},
+                    onClick = { navController.navigate(ROUTE_VIEW_PRODUCTS)},
                     colors = ButtonDefaults.buttonColors(newpurple),
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.padding(start = 20.dp),
